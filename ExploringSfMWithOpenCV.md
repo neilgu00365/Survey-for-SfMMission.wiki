@@ -22,8 +22,9 @@
 ##Structure from Motion concepts
 -------------------------------------------------------------
 ##Estimating the camera motion from a pair of images
--Camera motion estimated by using Fundamental matrix(F) and the Essential matrix(E)
---Matrix F --> findFundamentalMat function
+　　-Camera motion estimated by using Fundamental matrix(F) and the Essential matrix(E)
+　　--Matrix F --> findFundamentalMat function
+
 
 
 
