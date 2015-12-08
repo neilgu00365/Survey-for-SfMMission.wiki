@@ -1,4 +1,4 @@
-　# ExploringSfMWithOpenCV 
+# ExploringSfMWithOpenCV 
 ### Structure of Source-code From 
 ### Mastering OpenCV with Practical Computer Vision Projects
 =============================================================
