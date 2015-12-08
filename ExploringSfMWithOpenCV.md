@@ -44,11 +44,11 @@
   vector<DMatch> matches;  
   matcher.match(descriptors1, descriptors2, matches);  
 
-  - use the SurfFeatureDetector function to get the 2D location of the Speeded-Up 
+- use the SurfFeatureDetector function to get the 2D location of the Speeded-Up 
 Robust Features (SURF) features, and the SurfDescriptorExtractor function to get 
-the SURF descriptors.
--------------------------------------------------------------
-###Point matching using optical flow  
+the SURF descriptors.  
+-------------------------------------------------------------  
+###Point matching using optical flow    
  
   **calcOpticalFlowPyrLK** function  
   **Vector<KeyPoint>left_keypoints, right_keypoints;**  
