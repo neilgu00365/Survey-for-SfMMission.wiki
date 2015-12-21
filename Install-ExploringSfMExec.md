@@ -155,7 +155,6 @@ gccとclang用に、２つのソースディレクトリを用意します。
    ../opencv-2.4.11-gcc/build以下のディレクトリに、llファイルを移動させます。  
 
 llファイルが生成されているか確認。  
-
     $ find /home/hoge/work/opencv2/opencv-2.4.11-gcc/build -name '*.ll'  
 
 
