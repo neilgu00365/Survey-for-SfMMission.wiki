@@ -103,4 +103,9 @@ mkdir build
 cd build
 cmake -SSBA_LIBRARY_DIR=../../SSBA-3.0/build -G "Unix Makefiles" ..
 make 
+
+=======================================================================================================
+
+*https://github.com/royshil/SfM-Toy-Library*
+*https://github.com/MasteringOpenCV/code/tree/master/Chapter4_StructureFromMotion*
  
