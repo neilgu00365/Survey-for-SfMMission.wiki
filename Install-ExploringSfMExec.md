@@ -1,7 +1,7 @@
 #code-master -> Chapter4_StructureFromMotion  
 
 ##Libraries needed:
-----------------------------------------------------------------------------------------------------------------  
+
 ##1.OpenCV-2.4.10  
   ■Appendix3 - opencvのビルド  
   ● 必要ソフトウェアのインストール  
@@ -51,9 +51,11 @@
   $ sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/opencv.conf'  
   $ sudo ldconfig  
 
+==========================================================================================================
 ##2.PCL Library  
 [  PCL source code downloa](http://pointclouds.org/downloads/linux.html)  
 [  PointCloudLibrary/pcl](https://github.com/PointCloudLibrary/pcl/releases)  
+*Needed extra libs: eigen3 / flann / boost / qt4 / openni* 
 ###  ■Appendix4 - PCL (Point Cloud Library)のビルド  
   $ sudo apt-get -y install libeigen3-dev  
   $ sudo apt-get -y install libflann-dev  
@@ -91,4 +93,14 @@ Linux:
   Add this line to solve it  
     #include < pcl/ros/conversions.h >  
   
--------------------------------------------------------------------------------
+=====================================================================================================
+##3.SSBA-3.0 Library
+
+sfm -> 3rdparty ->SSBA-3.0 -> build --- cmake necessary
+
+*On Linux
+mkdir build
+cd build
+cmake -SSBA_LIBRARY_DIR=../../SSBA-3.0/build -G "Unix Makefiles" ..
+make 
+ 
