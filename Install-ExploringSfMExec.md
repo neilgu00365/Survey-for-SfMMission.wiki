@@ -109,9 +109,7 @@ gccとclang用に、２つのソースディレクトリを用意します。
     $ find /home/hoge/work/opencv2/opencv-2.4.11-gcc/build -name '  
   *.gcno'で確認してみてください。後述の、.gcdaファイルの同じディレクトリに生成されます。  
 
-  注意!!:  このとき、/home/hoge/work/opencv2/opencv-2.4.11-gcc/build以下の生成される,build.makeファイルの一部が  
-         -coverage\ -fno-inline\ -U__MMX__\ ... (以下同様)  
-     と"\"文字が追加されてしまい、ビルドできないときは、ocv2_build_make_modify.pyをbuildディレクトリにコピーし次を実行してみて下さい。(田中の環境で発生）  
+注意!!: このとき、/home/hoge/work/opencv2/opencv-2.4.11-gcc/build  以下の生成される,build.makeファイルの一部が-coverage\ -fno-inline\ -U__MMX__\ ... (以下同様) と"\"文字が追加されてしまい、ビルドできないときは、ocv2_build_make_modify.pyをbuildディレクトリにコピーし次を実行してみて下さい。(田中の環境で発生）  
 
     $ python3 ocv2_build_make_modify.py    
       ocv2_build_make_modify.pyは、カレントディレクトリ以下のbuild.makeファイル中の上記文字列から"\"文字を削除します。  
@@ -300,7 +298,7 @@ sfm -> 3rdparty ->SSBA-3.0 -> build --- cmake necessary
     asd@asd:~/work/test_$ chmod +x ../batch1.sh			        **********
     asd@asd:~/work/test_$ ls ..
       batch1.sh  batch1.sh~  build.sh  ope-counter  opencv2  test_
-    asd@asd:~/work/test_$ ../build.sh sobel				  **********
+    asd@asd:~/work/test_$ ../build.sh sobel				        **********
     asd@asd:~/work/test_$ ../batch1.sh sobel snp_m1_r.bmp		**********
     start python phase
  
