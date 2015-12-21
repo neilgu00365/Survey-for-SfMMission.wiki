@@ -106,6 +106,6 @@ make
 
 =======================================================================================================
 
-*https://github.com/royshil/SfM-Toy-Library*
-*https://github.com/MasteringOpenCV/code/tree/master/Chapter4_StructureFromMotion*
+*https://github.com/royshil/SfM-Toy-Library*  
+*https://github.com/MasteringOpenCV/code/tree/master/Chapter4_StructureFromMotion*  
  
