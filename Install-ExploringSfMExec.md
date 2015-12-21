@@ -5,19 +5,23 @@
 ##1.OpenCV-2.4.10  
   ■Appendix3 - opencvのビルド  
   ● 必要ソフトウェアのインストール  
-*     Build Tools  
-    $ sudo apt-get -y install build-essential checkinstall cmake pkg-config yasm  
-*     GUI  
-    $ sudo apt-get -y install libqt4-dev libgtk2.0-dev  
-*     Media & Video  
-    $ sudo apt-get -y install libjpeg-dev libpng-dev libtiff5-dev libjasper-dev  
-    $ sudo apt-get -y install libavcodec-dev libavformat-dev libswscale-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev libv4l-dev libxine-dev  
-    $ sudo apt-get -y install libfaac-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev libvorbis-dev libxvidcore-dev  
-    $ sudo apt-get -y install x264 v4l-utils  
-*     Parallelism and linear algebra libraries  
-    $ sudo apt-get -y install libtbb-dev libeigen3-dev  
-*     Python  
-    $ sudo apt-get -y install python-dev python-numpy  
+* Build Tools  
+   ` $ sudo apt-get -y install build-essential checkinstall cmake pkg-config yasm ` 
+
+* GUI  
+   ` $ sudo apt-get -y install libqt4-dev libgtk2.0-dev ` 
+
+* Media & Video  
+   ` $ sudo apt-get -y install libjpeg-dev libpng-dev libtiff5-dev libjasper-dev  `  
+   ` $ sudo apt-get -y install libavcodec-dev libavformat-dev libswscale-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev libv4l-dev libxine-dev  `  
+   ` $ sudo apt-get -y install libfaac-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libtheora-dev libvorbis-dev libxvidcore-dev  `  
+    `$ sudo apt-get -y install x264 v4l-utils  `
+
+* Parallelism and linear algebra libraries  
+    `$ sudo apt-get -y install libtbb-dev libeigen3-dev  `
+
+* Python  
+    `$ sudo apt-get -y install python-dev python-numpy  `
 
 ###  ● Opencv 2.4.11 のソースファイルの入手  
   http://opencv.org/downloads.html  
@@ -29,11 +33,11 @@
   * release版をビルドし、/usr/localにインストールする場合です。  
   * 演算量算出のときは、ローカルなフォルダにインストールします。  
   その場合は、 -DCMAKE_INSTALL_PREFIXの設定値を変更します。  
-  
-    $ cd ~/opencv2/opencv-2.4.11  
-    $ mkdir release  
-    $ cd release  
-    $ cmake \  
+
+`    $ cd ~/opencv2/opencv-2.4.11  `  
+`    $ mkdir release  `  
+`    $ cd release  `  
+    `$ cmake \   
       -DCMAKE_BUILD_TYPE=RELEASE \  
       -DCMAKE_INSTALL_PREFIX=/usr/local \  
       -DBUILD_EXAMPLES=ON \  
@@ -45,11 +49,11 @@
       -DWITH_TBB=ON \  
       -DWITH_V4L=ON \  
       -DWITH_XINE=ON \  
-      ..  
-    $ make  
-    $ sudo make install  
-    $ sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/opencv.conf'  
-    $ sudo ldconfig  
+      ..  `  
+`    $ make  `  
+`    $ sudo make install  `  
+`    $ sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/opencv.conf'  `  
+`    $ sudo ldconfig  `  
 
 ----------------------------------------------------------------------------------------------------------
 ■ opencv2評価  
@@ -79,6 +83,7 @@ gccとclang用に、２つのソースディレクトリを用意します。
 (2) opencv2のCMakeLists.txtの変更  
 /home/hoge/work/opencv2/opencv-2.4.11-gccの直下にあるCMakeLists.txtを変更  
 行番号: 221-223  
+
     OCV_OPTION(ENABLE_SSE                 "Enable SSE instructions"                                  ON   IF ((MSVC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
     OCV_OPTION(ENABLE_SSE2                "Enable SSE2 instructions"                                 ON   IF ((MSVC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
     OCV_OPTION(ENABLE_SSE3                "Enable SSE3 instructions"                                 ON   IF ((CV_ICC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
@@ -90,19 +95,23 @@ gccとclang用に、２つのソースディレクトリを用意します。
     OCV_OPTION(ENABLE_SSE3                "Enable SSE3 instructions"                                 OFF   IF ((CV_ICC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
 
 (3) opencv2ビルドディレクトリの作成および.gcnoの生成opencvの構築時の、cmake実行時に次を実施。  
+
     $ cd /home/hoge/work/opencv2/opencv-2.4.11-gcc  
     $ mkdir build  
     $ cd build  
     $ cmake -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER_ARG1="-coverage -fno-inline -U__MMX__ -U__SSE_MATH__ -U__SSE__ -U__SSE2_MATH__ -U__SSE2__ -U__SSE3_MATH__ -U__SSE3__" -DCMAKE_CXX_COMPILER_ARG1="-coverage -fno-inline -U__MMX__ -U__SSE_MATH__ -U__SSE__ -U__SSE2_MATH__ -U__SSE2__ -U__SSE3_MATH__ -U__SSE3__" -DCMAKE_BUILD_TYPE=DEBUG -DCMAKE_INSTALL_PREFIX=~/work/opencv2/opencv2-lib-gcc -DBUILD_EXAMPLES=ON -DINSTALL_C_EXAMPLES=ON  -DINSTALL_PYTHON_EXAMPLES=ON -DWITH_1394=OFF -DWITH_CUDA=OFF -DWITH_GSTREAMER=OFF -DWITH_OPENGL=OFF -DWITH_QT=ON -DWITH_TBB=OFF -DWITH_V4L=ON -DWITH_XINE=ON ..  
+
 　*-coverageの指定で、.gcnoの生成の指定をします。  
 
     $ make -j2  
   このとき、buildディレクトリ以下に、*.gcnoファイルが生成されます。  
+
     $ find /home/hoge/work/opencv2/opencv-2.4.11-gcc/build -name '*.gcno'で確認してみてください。後述の、.gcdaファイルの同じディレクトリに生成されます。  
 
   注意!!:  このとき、/home/hoge/work/opencv2/opencv-2.4.11-gcc/build以下の生成される,build.makeファイルの一部が  
          -coverage\ -fno-inline\ -U__MMX__\ ... (以下同様)  
      と"\"文字が追加されてしまい、ビルドできないときは、ocv2_build_make_modify.pyをbuildディレクトリにコピーし次を実行してみて下さい。(田中の環境で発生）  
+
     $ python3 ocv2_build_make_modify.py    
       ocv2_build_make_modify.pyは、カレントディレクトリ以下のbuild.makeファイル中の上記文字列から"\"文字を削除します。  
 
@@ -113,6 +122,7 @@ gccとclang用に、２つのソースディレクトリを用意します。
 (1) opencv2のCMakeLists.txtの変更  
 /home/hoge/work/opencv2/opencv-2.4.11-clangの直下にあるCMakeLists.txtを変更  
 行番号: 221-223  
+
     OCV_OPTION(ENABLE_SSE                 "Enable SSE instructions"                                  ON   IF ((MSVC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
     OCV_OPTION(ENABLE_SSE2                "Enable SSE2 instructions"                                 ON   IF ((MSVC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
     OCV_OPTION(ENABLE_SSE3                "Enable SSE3 instructions"                                 ON   IF ((CV_ICC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
@@ -124,7 +134,8 @@ gccとclang用に、２つのソースディレクトリを用意します。
     OCV_OPTION(ENABLE_SSE3                "Enable SSE3 instructions"                                 OFF   IF ((CV_ICC OR CMAKE_COMPILER_IS_GNUCXX) AND (X86 OR X86_64)) )  
 
 (2) ログファイルファイルの作成  
-ログファイルファイルは次のcmakeで作成し、buildを実行した際のログファイル取得します。  
+ログファイルファイルは次のcmakeで作成し、buildを実行した際のログファイル取得します。 
+ 
     $ cd /home/hoge/work/opencv2/opencv-2.4.11-clang  
     $ mkdir build   
     $ cd build  
@@ -133,21 +144,25 @@ gccとclang用に、２つのソースディレクトリを用意します。
     $ make VERBOSE=ON > CLANG-LOG.txt  
 
 (3) cm_log2out_llvm_ir.pyの実行  
+
     $ python3 cm_log2out_llvm_ir.py CLANG-LOG.txt  
   out-llvm-ir.shが出力されます。  
 
 (4) llvm中間表現ファイルの生成 (.ll)  
+
     $ chmod +x ./out-llvm-ir.sh  
     $ ./out-llvm-ir.sh  
   out-llvm-ir.shでは、../opencv-2.4.11-clang/buildで、llファイルを生成した後に、対応する  
    ../opencv-2.4.11-gcc/build以下のディレクトリに、llファイルを移動させます。  
 
 llファイルが生成されているか確認。  
+
     $ find /home/hoge/work/opencv2/opencv-2.4.11-gcc/build -name '*.ll'  
 
 
 ● opencv2を利用するアプリのコンパイルのための環境変数の設定  
 ~/.bashrc に次を追加。  
+
     export PATH=$PATH:/home/asd/work/opencv2/opencv2-lib-gcc/bin  
     export PKG_CONFIG_PATH=/home/asd/work/opencv2/opencv2-lib-gcc/lib/pkgconfig:$PKG_CONFIG_PATH  
     export LD_LIBRARY_PATH=/home/asd/work/opencv2/opencv2-lib-gcc/lib:$LD_LIBRARY_PATH  
@@ -162,7 +177,6 @@ llファイルが生成されているか確認。
    /home/hoge/work/opencv2/opencv-2.4.11-gcc/build 以下の、既存のgcdaファイルと、cntファイルを削除。  
 
     $ g++ -coverage -o sobel sobel.cpp  `pkg-config --cflags opencv` `pkg-config --libs opencv`  
-
     $ ./sobel  
    ~/work/opencv2/opencv-2.4.11-gcc/build 以下にgcdaファイルが生成されます。  
 
@@ -207,22 +221,23 @@ show_count.pyを実行。
 ----------------------------------------------------------
 ##Building the project using CMake from the command-line:  
 Linux:
-    export OpenCV_DIR="~/OpenCV/build"
-    mkdir build
-    cd build
-    cmake -D OpenCV_DIR=$OpenCV_DIR ..
-    make 
+    `export OpenCV_DIR="~/OpenCV/build"`  
+    `mkdir build`  
+    `cd build`  
+    `cmake -D OpenCV_DIR=$OpenCV_DIR ..`  
+    `make `  
 
 ------------------------------------------------------------------------------
 ###Debug Infomation  
 
   GPUSURFFeatureMatcher.cpp & GPUSURFFeatureMatcher.h  
-    Add #include <opencv2/nonfree/gpu.hpp>  
+    Add   
+  `#include <opencv2/nonfree/gpu.hpp> `   
   For Gpu_Surf is *nonfree* in OpenCV-2.4.10  
   
   error C2039: 'toROSMsg' : is not a member of 'pcl'  
   Add this line to solve it  
-    #include < pcl/ros/conversions.h >  
+  `#include < pcl/ros/conversions.h >  `  
   
 =====================================================================================================
 ##3.SSBA-3.0 Library
@@ -230,10 +245,10 @@ Linux:
 sfm -> 3rdparty ->SSBA-3.0 -> build --- cmake necessary
 
 *On Linux
-    $ mkdir build
-    $ cd build
-    $ cmake -SSBA_LIBRARY_DIR=../../SSBA-3.0/build -G "Unix Makefiles" ..
-    $ make 
+    `$ mkdir build`  
+    `$ cd build`  
+    `$ cmake -SSBA_LIBRARY_DIR=../../SSBA-3.0/build -G "Unix Makefiles" ..`  
+    `$ make `  
 
 =======================================================================================================
 
